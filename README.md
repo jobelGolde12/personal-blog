@@ -14,7 +14,11 @@ This personal blog is built with a premium design featuring smooth animations, d
 | **Build Tool** | Vite 8 |
 | **Styling** | Tailwind CSS 4 |
 | **Routing** | React Router DOM 7 |
-| **Animations** | Framer Motion 12, GSAP 3 |
+| **Animations** | CSS, Framer Motion 12 (reading progress and project tooltip) |
+
+> Design notes, the current page structure and the validation checklist are in
+> `documentation/design-enhancement-plan.md`. Tailwind tokens are defined in `src/index.css`.
+> Some feature and structure notes below predate the redesign.
 | **Content** | React Markdown with syntax highlighting |
 | **Icons** | Lucide React |
 | **Utilities** | clsx, tailwind-merge |

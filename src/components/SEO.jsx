@@ -29,8 +29,6 @@ export default function SEO({
       <meta property="og:url" content={fullCanonical} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:image" content={fullOgImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />

@@ -43,6 +43,30 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://jobelgolde.com/blog/building-dugtong-blood-donor-app-react-native</loc>
+    <lastmod>2024-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jobelgolde.com/blog/debugging-performance-bottlenecks-react-apps</loc>
+    <lastmod>2024-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jobelgolde.com/blog/building-real-time-inventory-system-nextjs</loc>
+    <lastmod>2024-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jobelgolde.com/blog/from-student-to-developer-lessons-from-internship</loc>
+    <lastmod>2024-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jobelgolde.com/projects</loc>
     <lastmod>2025-07-25</lastmod>
     <changefreq>monthly</changefreq>

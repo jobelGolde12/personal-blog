@@ -1,27 +1,29 @@
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 export default function Layout() {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash) {
-      const element = document.querySelector(location.hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, [location]);
+  const { pathname } = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-text font-sans antialiased">
+    <div className="flex min-h-screen flex-col">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-grow pt-16">
-        <Outlet />
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <Suspense
+          fallback={
+            <p className="wrap min-h-screen py-24 text-muted" role="status">
+              Loading…
+            </p>
+          }
+        >
+          <div key={pathname} className="enter">
+            <Outlet />
+          </div>
+        </Suspense>
       </main>
       <Footer />
     </div>

@@ -125,14 +125,7 @@ export default function ProjectLink({
     };
   }, []);
 
-  const anchorClasses = [
-    'relative group inline-flex items-center gap-2 rounded-sm text-accent outline-none transition-all duration-300 ease-out',
-    'cursor-pointer hover:text-[#e6c98a] focus-visible:text-[#e6c98a]',
-    'hover:drop-shadow-[0_0_14px_rgba(213,178,106,0.18)] focus-visible:drop-shadow-[0_0_14px_rgba(213,178,106,0.18)]',
-    'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:content-[""]',
-    'hover:after:scale-x-100 focus-visible:after:scale-x-100',
-    shouldReduceMotion ? 'hover:scale-100 focus-visible:scale-100' : 'hover:scale-[1.02] focus-visible:scale-[1.02]',
-  ].join(' ');
+  const anchorClasses = 'group link inline-flex min-h-11 items-center gap-2';
 
   const tooltipNode = typeof document === 'undefined'
     ? null
@@ -165,7 +158,7 @@ export default function ProjectLink({
                 transform: 'translateX(-50%)',
               }}
             >
-              <div className="relative overflow-hidden rounded-sm border border-border bg-card/95 p-4 shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+              <div className="relative overflow-hidden rounded-sm border border-border bg-card p-4 shadow-lg">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border bg-bg text-accent shadow-sm">
                     <GitHubIcon className="h-4 w-4" />
@@ -177,7 +170,7 @@ export default function ProjectLink({
                     <p className="mt-1 text-sm leading-6 text-text-secondary">
                       {tooltipContent.description}
                     </p>
-                    <p className="mt-3 text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                    <p className="mt-3 text-xs font-medium text-accent">
                       {tooltipContent.cta}
                     </p>
                   </div>
@@ -227,7 +220,7 @@ export default function ProjectLink({
           <ExternalLink
             size={16}
             strokeWidth={2}
-            className="translate-y-0.5 opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100"
+            className="translate-y-0.5 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:opacity-100"
           />
         </span>
       </motion.a>

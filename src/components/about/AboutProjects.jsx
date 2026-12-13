@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import ProjectLink from './ProjectLink';
 
 const projects = [
@@ -27,9 +26,7 @@ const projects = [
           donor information and streamline blood donation management for the
           Province of Sorsogon.
         </p>
-        <p>
-          This project emphasized <span className="linkable-text">database management</span>, user accessibility, and efficient record keeping.
-        </p>
+        <p>This project emphasized database management, user accessibility, and efficient record keeping.</p>
       </>
     ),
   },
@@ -38,14 +35,13 @@ const projects = [
     href: 'https://github.com/jobelGolde12?tab=repositories',
     description:
       'Explore my complete collection of web development, software engineering, and academic projects.',
+    cta: 'Browse all GitHub repositories.',
     body: (
       <>
         <p>
           I have also developed personal and academic web applications to
           strengthen my experience with modern web technologies, responsive
-          design, API integration, and frontend development using{' '}
-          <span className="linkable-text">React.js</span> and{' '}
-          <span className="linkable-text">Laravel</span>.
+          design, API integration, and frontend development using React.js and Laravel.
         </p>
         <p>
           These projects allowed me to apply best practices in software
@@ -57,32 +53,22 @@ const projects = [
   },
 ];
 
-export default function AboutProjects({ itemVariants }) {
+export default function AboutProjects() {
   return (
-    <motion.div variants={itemVariants} className="mb-20">
-      <h2 className="editorial-section-title">Academic Projects</h2>
-      <div className="space-y-10">
-        {projects.map((project) => (
-          <div key={project.title} className="border-t border-border pt-8 first:border-t-0 first:pt-0">
-            <h3 className="mb-4 font-display text-2xl font-medium text-text">
-              <ProjectLink
-                title={project.title}
-                href={project.href}
-                description={project.description}
-                tooltip={{
-                  repoName: project.title,
-                  description: project.description,
-                  cta:
-                    project.title === 'Personal Portfolio and Web Applications'
-                      ? 'Browse all GitHub repositories.'
-                      : 'Click to view the source code on GitHub.',
-                }}
-              />
-            </h3>
-            <div className="editorial-content space-y-4">{project.body}</div>
-          </div>
-        ))}
-      </div>
-    </motion.div>
+    <div className="space-y-8">
+      {projects.map((project) => (
+        <div key={project.title}>
+          <h3 className="mb-3 text-xl">
+            <ProjectLink
+              title={project.title}
+              href={project.href}
+              description={project.description}
+              tooltip={{ cta: project.cta ?? 'Click to view the source code on GitHub.' }}
+            />
+          </h3>
+          <div className="editorial-content">{project.body}</div>
+        </div>
+      ))}
+    </div>
   );
 }

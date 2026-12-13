@@ -1,39 +1,45 @@
-import { motion } from 'framer-motion';
-import { Code, Lightbulb, Target, Award } from 'lucide-react';
-import AboutIntro from '../components/about/AboutIntro';
-import AboutJourney from '../components/about/AboutJourney';
-import AboutSkills from '../components/about/AboutSkills';
-import AboutTechnicalExpertise from '../components/about/AboutTechnicalExpertise';
 import AboutProjects from '../components/about/AboutProjects';
-import AboutInternship from '../components/about/AboutInternship';
-import AboutStrengths from '../components/about/AboutStrengths';
-import AboutInterests from '../components/about/AboutInterests';
-import AboutGallery from '../components/about/AboutGallery';
-import AboutCareer from '../components/about/AboutCareer';
+import PageHeader from '../components/PageHeader';
+import PhotoStrip from '../components/PhotoStrip';
 import SEO from '../components/SEO';
+import journeyImage from '../assets/images/web/journey.webp';
+import outingPoster from '../assets/images/web/outing-poster.jpg';
+import outingVideo from '../assets/videos/outing_video.mp4';
 
-const skillCategories = [
-  {
-    title: 'Languages',
-    skills: ['JavaScript', 'PHP', 'Java', 'C++'],
-    icon: Code,
-  },
-  {
-    title: 'Frontend',
-    skills: ['React.js', 'Vue.js', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap'],
-    icon: Award,
-  },
-  {
-    title: 'Backend',
-    skills: ['Laravel', 'PHP', 'REST APIs', 'Authentication'],
-    icon: Target,
-  },
-  {
-    title: 'Tools & DevOps',
-    skills: ['Git', 'GitHub', 'VS Code', 'Figma', 'Postman', 'XAMPP'],
-    icon: Lightbulb,
-  },
+const toPhotos = (files, label) =>
+  Object.keys(files)
+    .sort()
+    .map((path, i) => ({ src: files[path], alt: `${label} ${i + 1}` }));
+
+const internshipPhotos = toPhotos(
+  import.meta.glob('../assets/images/web/internship-*.webp', { eager: true, import: 'default' }),
+  'Internship photo',
+);
+const galleryPhotos = toPhotos(
+  import.meta.glob('../assets/images/web/gallery-*.webp', { eager: true, import: 'default' }),
+  'Personal photo',
+);
+
+const sections = [
+  ['journey', 'My journey'],
+  ['expertise', 'Technical expertise'],
+  ['projects', 'Academic projects'],
+  ['internship', 'Internship'],
+  ['strengths', 'Strengths'],
+  ['interests', 'Interests'],
+  ['frames', 'Captured frames'],
+  ['career', 'Career objectives'],
 ];
+
+function Section({ id, children }) {
+  const title = sections.find(([key]) => key === id)[1];
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-border pt-10">
+      <h2 id={`${id}-title`} className="heading mb-6">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 const aboutContent = {
   intro: (
@@ -288,66 +294,96 @@ const aboutContent = {
 };
 
 export default function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
   return (
-    <div id="about" className="editorial-page scroll-mt-24">
+    <>
       <SEO
         title="About Me"
-        description="Discover the journey, skills, and passion of Jobel V. Golde — IT graduate, web developer specializing in React, Vue.js, and Laravel."
+        description="Jobel V. Golde — IT graduate and web developer: background, technical skills, internship experience and goals."
         canonical="https://jobelgolde.com/about"
       />
+      <PageHeader title="About me" lead="My journey, what I work with and what I’m working toward." />
 
-      <motion.section
-        initial={{ opacity: 0, y: -16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="editorial-container py-16 md:py-20"
-      >
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="editorial-eyebrow mb-6">Profile</div>
-          <h1 className="editorial-title text-5xl md:text-6xl">
-            About Me
-          </h1>
-          <p className="editorial-lead mx-auto mt-5">
-            Discover my journey, skills, and passion for technology
-          </p>
+      <div className="wrap grid gap-12 pb-20 lg:grid-cols-[12rem_minmax(0,1fr)]">
+        <nav aria-label="On this page" className="hidden lg:block">
+          <ul className="sticky top-24">
+            {sections.map(([id, title]) => (
+              <li key={id}>
+                <a href={`#${id}`} className="link-block text-sm text-text-secondary hover:text-accent">
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="min-w-0 space-y-14">
+          <div className="editorial-content">{aboutContent.intro}</div>
+
+          <Section id="journey">
+            <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_16rem] md:items-start">
+              <div className="editorial-content">
+                {aboutContent.journeyIntro}
+                {aboutContent.journeyClosing}
+              </div>
+              <figure className="max-w-xs">
+                <img
+                  src={journeyImage}
+                  alt="Early curiosity about web development"
+                  width="256"
+                  height="320"
+                  loading="lazy"
+                  className="aspect-[4/5] w-full rounded-lg object-cover"
+                />
+                <figcaption className="mt-3 text-sm text-muted">
+                  Every developer starts with curiosity. Mine began by exploring how websites are
+                  designed and eventually grew into building complete web applications.
+                </figcaption>
+              </figure>
+            </div>
+          </Section>
+
+          <Section id="expertise">
+            <div className="editorial-content">{aboutContent.technicalExpertise}</div>
+          </Section>
+
+          <Section id="projects">
+            <AboutProjects />
+          </Section>
+
+          <Section id="internship">
+            <div className="editorial-content">{aboutContent.internship}</div>
+            <h3 className="mb-2 mt-10 text-xl">Internship gallery</h3>
+            <PhotoStrip photos={internshipPhotos} label="Internship gallery" />
+          </Section>
+
+          <Section id="strengths">
+            <div className="editorial-content">{aboutContent.strengths}</div>
+          </Section>
+
+          <Section id="interests">
+            <div className="editorial-content">{aboutContent.interests}</div>
+            <video
+              className="mt-8 aspect-video w-full max-w-2xl rounded-lg object-cover"
+              src={outingVideo}
+              poster={outingPoster}
+              preload="none"
+              aria-label="Outing video"
+              controls
+              muted
+              loop
+              playsInline
+            />
+          </Section>
+
+          <Section id="frames">
+            <PhotoStrip photos={galleryPhotos} label="Captured frames" stamp />
+          </Section>
+
+          <Section id="career">
+            <div className="editorial-content">{aboutContent.career}</div>
+          </Section>
         </div>
-      </motion.section>
-
-      <motion.section
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="editorial-container max-w-4xl pb-16"
-      >
-        <AboutIntro itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutJourney itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutSkills itemVariants={itemVariants} skillCategories={skillCategories} />
-        <AboutTechnicalExpertise itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutProjects itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutInternship itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutStrengths itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutInterests itemVariants={itemVariants} aboutContent={aboutContent} />
-        <AboutGallery itemVariants={itemVariants} />
-        <AboutCareer itemVariants={itemVariants} aboutContent={aboutContent} />
-      </motion.section>
-    </div>
+      </div>
+    </>
   );
 }
