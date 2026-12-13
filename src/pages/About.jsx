@@ -1,4 +1,7 @@
+import { Link } from 'react-router-dom';
 import AboutProjects from '../components/about/AboutProjects';
+import { useActiveSection } from '../hooks/useActiveSection';
+import { cn } from '../utils/cn';
 import PageHeader from '../components/PageHeader';
 import PhotoStrip from '../components/PhotoStrip';
 import SEO from '../components/SEO';
@@ -30,6 +33,7 @@ const sections = [
   ['frames', 'Captured frames'],
   ['career', 'Career objectives'],
 ];
+const sectionIds = sections.map(([id]) => id);
 
 function Section({ id, children }) {
   const title = sections.find(([key]) => key === id)[1];
@@ -294,6 +298,8 @@ const aboutContent = {
 };
 
 export default function About() {
+  const [activeId, selectSection] = useActiveSection(sectionIds);
+
   return (
     <>
       <SEO
@@ -308,9 +314,19 @@ export default function About() {
           <ul className="sticky top-24">
             {sections.map(([id, title]) => (
               <li key={id}>
-                <a href={`#${id}`} className="link-block text-sm text-text-secondary hover:text-accent">
+                <Link
+                  to={`#${id}`}
+                  onClick={() => selectSection(id)}
+                  aria-current={activeId === id ? 'location' : undefined}
+                  className={cn(
+                    'link-block w-full border-l-2 pl-3 text-sm transition-colors',
+                    activeId === id
+                      ? 'border-accent font-semibold text-accent'
+                      : 'border-border text-text-secondary hover:text-accent',
+                  )}
+                >
                   {title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
